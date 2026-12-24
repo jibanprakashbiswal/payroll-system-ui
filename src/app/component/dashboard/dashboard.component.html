@@ -1,0 +1,78 @@
+<div class="container-fluid py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="fw-bold mb-1">HR Dashboard</h2>
+      <p class="text-muted mb-0">Employee and payroll overview</p>
+    </div>
+    <button class="btn btn-primary" type="button" (click)="loadDashboard()"
+            [disabled]="loading">
+      <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status"></div>
+    <p class="mt-2 text-muted">Loading dashboard...</p>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="summary && !loading" class="row g-4">
+    <div class="col-md-6 col-xl-4">
+      <div class="card dashboard-card shadow-sm">
+        <div class="card-body">
+          <p class="text-muted mb-2">Total Employees</p>
+          <h2>{{ summary.totalEmployees }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-xl-4">
+      <div class="card dashboard-card shadow-sm">
+        <div class="card-body">
+          <p class="text-muted mb-2">Active Employees</p>
+          <h2 class="text-success">{{ summary.activeEmployees }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-xl-4">
+      <div class="card dashboard-card shadow-sm">
+        <div class="card-body">
+          <p class="text-muted mb-2">Inactive Employees</p>
+          <h2 class="text-danger">{{ summary.inactiveEmployees }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-xl-4">
+      <div class="card dashboard-card shadow-sm">
+        <div class="card-body">
+          <p class="text-muted mb-2">Pending Leave Requests</p>
+          <h2 class="text-warning">{{ summary.pendingLeaves }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-xl-4">
+      <div class="card dashboard-card shadow-sm">
+        <div class="card-body">
+          <p class="text-muted mb-2">Generated Payrolls</p>
+          <h2>{{ summary.generatedPayrolls }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-xl-4">
+      <div class="card dashboard-card shadow-sm">
+        <div class="card-body">
+          <p class="text-muted mb-2">Monthly Payroll Expenditure</p>
+          <h2 class="text-primary">{{ summary.monthlyPayroll | currency:'INR':'symbol':'1.2-2' }}</h2>
+          <small class="text-muted">{{ summary.month }}/{{ summary.year }}</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
