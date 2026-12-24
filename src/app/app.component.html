@@ -28,6 +28,11 @@
                 <!-- HR Navigation -->
                 <ng-container *ngIf="employee.department === 'HR'">
                     <li class="nav-item">
+                        <a class="nav-link" routerLink="/dashboard" routerLinkActive="active">
+                            <i class="bi bi-speedometer2 me-1"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link" routerLink="/employee-management" routerLinkActive="active">
                             <i class="bi bi-people-fill me-1"></i>Employee Management
                         </a>
@@ -46,6 +51,11 @@
 
                 <!-- Admin Navigation -->
                 <ng-container *ngIf="employee.department === 'Admin'">
+                    <li class="nav-item">
+                        <a class="nav-link" routerLink="/dashboard" routerLinkActive="active">
+                            <i class="bi bi-speedometer2 me-1"></i>Dashboard
+                        </a>
+                    </li>
                     <li class="nav-item">
                         <a class="nav-link" routerLink="/employee-management" routerLinkActive="active">
                             <i class="bi bi-people-fill me-1"></i>Employee Management
